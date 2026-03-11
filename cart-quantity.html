@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cart Quantity</title>
+</head>
+<body>
+  <button onclick="displayCartQuantity()";
+  >Show Quantity</button>
+
+
+  <button onclick="updateCartQuantity(1)">Add to Cart</button>
+  <button onclick="updateCartQuantity(2)">+2</button>
+  <button onclick="updateCartQuantity(3)">+3</button>
+  <button onclick="updateCartQuantity(4)">+4</button>
+  <button onclick="updateCartQuantity(5)">+5</button>
+
+  <button onclick="updateCartQuantity(-1)">Remove from cart</button>
+   <button onclick="updateCartQuantity(-2)">-2</button>
+    <button onclick="updateCartQuantity(-3)">-3</button>
+    <p class="js-cart-quantity">Cart quantity:</p>
+
+  <button onclick="cartQuantity=0;
+  console.log('Cart was reset.')
+  console.log(`Cart quantity:${cartQuantity}`)"
+  >Reset Cart</button>
+
+
+  
+  <script>
+    let cartQuantity=0; 
+    displayCartQuantity();
+
+
+    function updateCartQuantity(item){
+      
+      if(cartQuantity+item>10){
+        alert('The Cart is full');
+        return;   
+      }
+      if(cartQuantity+item<0){
+        alert('Not enough items in the cart');
+        return;
+      }
+      cartQuantity+=item;
+      console.log(`Cart quantity: ${cartQuantity}`);
+
+    }
+
+
+    function displayCartQuantity(){
+      document.querySelector('.js-cart-quantity').innerHTML=`Cart Quantity:${cartQuantity}`;
+    }
+  </script>
+</body>
+</html>
